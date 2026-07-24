@@ -11,10 +11,17 @@ export default defineNuxtConfig({
 
   modules: ["@nuxt/ui"],
 
+  /** Nuxt UI v4 配置 */
+  ui: {
+    fonts: false, // 禁用 Google Fonts，离线环境不需要外部字体
+  },
+
   colorMode: {
     preference: "system",
     fallback: "light",
   },
+
+  css: ["~/assets/css/main.css"],
 
   nitro: {
     experimental: {
