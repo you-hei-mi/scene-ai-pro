@@ -165,6 +165,15 @@ Browser → [HTTPS] → Nuxt BFF (port 3000)
 - API 路由中绕过 auth 中间件
 - 同一视图中混用不同级别的圆角
 
+## UI 开发规则
+
+- **优先使用 Nuxt UI 组件**：所有页面开发必须优先使用 Nuxt UI（`@nuxt/ui` v4）提供的组件（`UButton`、`UInput`、`UCard`、`UTable`、`UModal` 等），禁止引入第三方 UI 库
+- **禁止外网资源**：项目面向私有化离线环境，禁止引入任何外网资源，包括但不限于：
+  - Google Fonts（已在 `nuxt.config.ts` 中通过 `ui.fonts: false` 禁用）
+  - 外部 CDN 上的 CSS / JS / 图片
+  - Iconify 在线 API（图标必须通过 `@iconify-json/*` 本地安装，由构建时打包）
+- **图标使用**：统一使用 `i-lucide-*` 前缀的 Lucide 图标集，确保 `@iconify-json/lucide` 已本地安装
+
 ## 常用命令
 
 ```bash
