@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String
+  roleId        String
+  role          Role           @relation(fields: [roleId], references: [id])
+  offlineTokens OfflineToken[]
+  auditLogs     AuditLog[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  @@map("scene_users")
+}
+
+model Role {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  description String?
+  isSystem    Boolean      @default(false)
+  permissions Permission[]
+  users       User[]
+  createdAt   DateTime     @default(now())
+  @@map("scene_roles")
+}
+
+model Permission {
+  id       String @id @default(cuid())
+  action   String
+  resource String
+  effect   String
+  roleId   String
+  role     Role   @relation(fields: [roleId], references: [id])
+  @@unique([roleId, action, resource])
+  @@map("scene_permissions")
+}
+
+model OfflineToken {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  tokenHash  String    @unique
+  expiresAt  DateTime?
+  lastUsedAt DateTime  @default(now())
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  @@map("scene_offline_tokens")
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  name        String
+  operationId String   @unique
+  description String?
+  schema      String
+  priority    Int      @default(0)
+  enabled     Boolean  @default(true)
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@map("scene_skills")
+}
+
+model SubApp {
+  id          String   @id @default(cuid())
+  name        String
+  sceneId     String   @unique
+  status      String   @default("ACTIVE")
+  description String?
+  entryFile   String   @default("index.es.js")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@map("scene_sub_apps")
+}
+
+model SystemConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedBy   String?
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+  @@map("scene_system_configs")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  action     String
+  resourceId String?
+  durationMs Int?
+  ip         String?
+  userAgent  String?
+  statusCode Int
+  createdAt  DateTime @default(now())
+  @@index([userId, createdAt])
+  @@map("scene_audit_logs")
+}
+
+model KnowledgeBase {
+  id          String     @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime   @default(now())
+  documents   Document[]
+  @@map("scene_knowledge_bases")
+}
+
+model Document {
+  id              String        @id @default(cuid())
+  knowledgeBaseId String
+  knowledgeBase   KnowledgeBase @relation(fields: [knowledgeBaseId], references: [id])
+  fileName        String
+  filePath        String
+  status          String
+  chunkCount      Int           @default(0)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  @@map("scene_documents")
+}
+
+model AiProvider {
+  id          String   @id @default(cuid())
+  name        String                                  // 供应商显示名称，如 "OpenAI GPT-4o"
+  type        String   @default("CUSTOM")             // BUILTIN（内置，不可删）| CUSTOM（用户自定义）
+  provider    String                                  // 供应商类型: openai / ollama / local / azure / custom
+  model       String                                  // 模型名: gpt-4o / qwen2.5 / etc.
+  apiBase     String                                  // API 端点 URL
+  apiKey      String?                                 // 加密存储的 API Key (AES-256-CBC)
+  description String?                                 // 备注描述
+  params      String?   @default("{}")                // JSON 扩展参数: { temperature, maxTokens, topP, ... }
+  isDefault   Boolean  @default(false)                // 是否默认供应商（对话时默认选中）
+  enabled     Boolean  @default(true)                 // 启用/禁用开关
+  sortOrder   Int      @default(0)                    // 手动排序权重，越大越靠前
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@map("scene_ai_providers")
+}

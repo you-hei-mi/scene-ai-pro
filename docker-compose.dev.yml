@@ -1,0 +1,24 @@
+services:
+  scene-main-app:
+    build:
+      context: .
+      dockerfile: packages/main-app/Dockerfile
+      target: builder
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - DATABASE_URL=file:./dev.db
+    ports:
+      - "3000:3000"
+    command: pnpm dev
+
+  scene-engine:
+    build:
+      context: .
+      dockerfile: services/ai-engine/Dockerfile
+    volumes:
+      - ./services/ai-engine:/app
+    ports:
+      - "8000:8000"
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload

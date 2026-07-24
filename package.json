@@ -1,0 +1,30 @@
+{
+    "name":  "scene-ai",
+    "version":  "0.1.0",
+    "lint-staged":  {
+                        "*.{ts,vue,css,js}":  [
+                                                  "prettier --write",
+                                                  "eslint --fix"
+                                              ]
+                    },
+    "private":  true,
+    "description":  "Scene AI — 私有化场景AI应用系统",
+    "scripts":  {
+                    "dev":  "pnpm --filter @scene-ai/main-app dev",
+                    "build":  "pnpm --filter @scene-ai/main-app build",
+                    "test:unit":  "pnpm --filter @scene-ai/main-app test:unit",
+                    "test:e2e":  "pnpm --filter @scene-ai/main-app test:e2e",
+                    "lint":  "pnpm --filter @scene-ai/main-app lint",
+                    "type-check":  "pnpm --filter @scene-ai/main-app type-check",
+                    "prisma:generate":  "pnpm --filter @scene-ai/main-app prisma:generate",
+                    "prisma:migrate":  "pnpm --filter @scene-ai/main-app prisma:migrate",
+                    "prisma:seed":  "pnpm --filter @scene-ai/main-app prisma:seed",
+                    "docker:up":  "docker compose up -d",
+                    "docker:down":  "docker compose down"
+                },
+    "engines":  {
+                    "node":  "\u003e=18.0.0",
+                    "pnpm":  "\u003e=8.0.0"
+                },
+    "packageManager":  "pnpm@9.15.0"
+}

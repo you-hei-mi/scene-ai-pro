@@ -1,0 +1,118 @@
+# ========== 系统缓存文件 ==========
+# Windows
+Thumbs.db
+desktop.ini
+*.lnk
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+
+# ========== PNPM / NPM / Yarn 依赖缓存 ==========
+node_modules/
+.pnpm-store/
+.local-pnpm-store/
+.npm-cache/
+.pnpm/
+yarn-error.log
+# lock文件需要保留，不要忽略
+# pnpm-lock.yaml
+# package-lock.json
+# yarn.lock
+
+# 日志文件
+npm-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ========== 环境变量（严禁提交密钥） ==========
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+
+# ========== 构建打包产物 ==========
+dist/
+dist-ssr/
+build/
+out/
+.output/
+*.tsbuildinfo
+
+# ========== 测试相关 ==========
+coverage/
+.nyc_output/
+.vitest/
+
+# ========== 框架缓存 ==========
+# Nuxt/Vite
+.nuxt/
+.nitro/
+.vitepress/cache
+.vitepress/dist
+# Next
+.next/
+# Storybook
+storybook-static/
+.turbo/
+.nx/
+
+# ========== Python 虚拟环境 & 缓存 ==========
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# ========== IDE / 编辑器配置 ==========
+# VSCode
+.vscode/
+*.swp
+*.swo
+# JetBrains IDEA/WebStorm
+.idea/
+*.iml
+*.iws
+*.ipr
+# Sublime
+*.sublime-project
+*.sublime-workspace
+
+# ========== 临时文件、日志、上传资源 ==========
+tmp/
+temp/
+logs/
+*.log
+upload/
+static/temp/
+
+# ========== 数据库本地文件 ==========
+*.db
+*.sqlite
+*.sqlite3
+
+# ========== 压缩包、本地备份 ==========
+*.zip
+*.rar
+*.7z
+*.tar.gz
+scripts/backup-*.tar.gz
+
+# ========== Git 临时冲突文件 ==========
+*.orig
+*~
