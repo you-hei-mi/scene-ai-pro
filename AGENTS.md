@@ -173,6 +173,12 @@ Browser → [HTTPS] → Nuxt BFF (port 3000)
   - 外部 CDN 上的 CSS / JS / 图片
   - Iconify 在线 API（图标必须通过 `@iconify-json/*` 本地安装，由构建时打包）
 - **图标使用**：统一使用 `i-lucide-*` 前缀的 Lucide 图标集，确保 `@iconify-json/lucide` 已本地安装
+- **组件文档查询规则**：
+  - 官方文档地址：[https://ui.nuxt.com](https://ui.nuxt.com)，组件 API 参考 `https://ui.nuxt.com/docs/components/<组件名>`
+  - AI 助手在开发前**必须先查询官方文档**，确认组件的 Props、Slots、Events、`#ui` 主题定制字段是否符合预期，禁止凭记忆臆造 API
+  - 优先使用 `WebFetch` 抓取组件文档页（如 `https://ui.nuxt.com/docs/components/button`），核实现行版本的准确用法
+  - 遇到不确定的 prop 或样式槽时，以官方文档为准，不可使用 v2 旧 API（如 `UFormGroup` 已更名为 `UFormField`）
+  - 禁止引入官方文档中标注为 deprecated 或已移除的 API
 
 ## 常用命令
 
